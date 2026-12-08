@@ -5,8 +5,19 @@ getLatest() {
     owner="$2"
     repo="$3"
 
+    declare -a curl_args=(-sSfL -H "Accept: application/vnd.github+json")
+    if [[ -n "${GITHUB_TOKEN:-}" ]]; then
+        curl_args+=(-H "Authorization: Bearer $GITHUB_TOKEN")
+    fi
+
+    local releases
+    if ! releases=$(curl "${curl_args[@]}" "https://api.github.com/repos/$owner/$repo/releases?per_page=100"); then
+        echo "Failed to fetch releases for $owner/$repo" >&2
+        return 1
+    fi
+
     declare -a versions
-    readarray -t versions <<< "$(curl -s "https://api.github.com/repos/$owner/$repo/releases" | jq -r 'map(.tag_name)[]')"
+    readarray -t versions <<< "$(jq -r '.[] | select(.prerelease | not) | .tag_name' <<< "$releases")"
 
     regex_pattern="^$major_ver.*"
 
@@ -26,6 +37,11 @@ updatePackage() {
 
     current_version=$(nix eval --raw ".#$repo.version")
     new_version=$(getLatest "$major_ver" "$owner" "$repo")
+
+    if [[ -z "$new_version" ]]; then
+        echo "Could not determine latest $repo version matching '$major_ver', skipping" >&2
+        return 1
+    fi
 
     if [[ "$new_version" != "v$current_version" ]]; then
         if [[ "$repo" = "pcs" ]]; then

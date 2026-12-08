@@ -28,6 +28,8 @@ jobs:
 
             - name: update
               run: ./update.sh --commit
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
             - name: Create Pull Request
               id: cpr
