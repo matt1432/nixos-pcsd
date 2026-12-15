@@ -7,7 +7,7 @@
   # deps
   autoconf,
   automake,
-  libffi,
+  curl,
   libpam-wrapper,
   nss,
   pacemaker,
@@ -133,10 +133,11 @@ in
       "--localstatedir=/var"
     ];
 
+
     buildInputs =
       [
         pyagentx
-        libffi
+        curl
       ]
       ++ (with python3Packages; [
         pip

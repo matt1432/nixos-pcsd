@@ -77,7 +77,7 @@ rec {
             text = ''
               cd ./pkgs/pcs || exit
               rm Gemfile.lock gemset.nix
-              bundler
+              bundler lock
               bundix
             '';
           })
