@@ -12,6 +12,8 @@
   nss,
   pacemaker,
   corosync,
+  corosync-qdevice,
+  libqb,
   pam,
   pkg-config,
   psmisc,
@@ -64,19 +66,6 @@ in
       substituteInPlace $sourceRoot/configure.ac \
         --replace-fail 'AC_SUBST([SYSTEMD_UNIT_DIR])' "SYSTEMD_UNIT_DIR=$out/lib/systemd/system
         AC_SUBST([SYSTEMD_UNIT_DIR])"
-
-
-      # Fix paths to corosync and pacemaker executables
-      substituteInPlace $sourceRoot/configure.ac \
-        --replace-fail 'PCS_PKG_CHECK_VAR([COROEXECPREFIX], [corosync], [exec_prefix], [/usr])' "COROEXECPREFIX=${corosync}
-        AC_SUBST([COROEXECPREFIX])"
-
-      substituteInPlace $sourceRoot/configure.ac \
-        --replace-fail 'PCS_PKG_CHECK_VAR([PCMKEXECPREFIX], [pacemaker], [exec_prefix], [/usr])' "PCMKEXECPREFIX=${pacemaker}
-        AC_SUBST([PCMKEXECPREFIX])"
-
-      substituteInPlace $sourceRoot/configure.ac \
-        --replace-fail "\$prefix/libexec/pacemaker" "${pacemaker}/libexec/pacemaker"
 
 
       # Don't create var files
@@ -133,11 +122,25 @@ in
       "--localstatedir=/var"
     ];
 
+    env = {
+      # pacemaker and corosync are in the store, but their config and state
+      # live in /etc and /var, which configure only picks when the prefix is /usr.
+      PCMKPREFIX = "/usr";
+      COROPREFIX = "/usr";
+
+      # Not packaged in nixpkgs, so resolve them from the system profile.
+      SBDEXECPREFIX = "/run/current-system/sw";
+      BOOTHEXECPREFIX = "/run/current-system/sw";
+      FASEXECPREFIX = "/run/current-system/sw";
+      SBDCONFDIR = "/etc/sysconfig";
+    };
 
     buildInputs =
       [
         pyagentx
         curl
+        corosync-qdevice
+        libqb
       ]
       ++ (with python3Packages; [
         pip
