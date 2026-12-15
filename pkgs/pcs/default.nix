@@ -26,7 +26,7 @@
   inherit (lib) getLib optionalString;
 
   pname = "pcs";
-  version = "0.12.3.1";
+  version = "0.12.4";
 
   rubyEnv = bundlerEnv {
     name = "pcs-env-${version}";
@@ -43,7 +43,7 @@ in
       owner = "ClusterLabs";
       repo = "pcs";
       rev = "v${version}";
-      hash = "sha256-STybuvWGqnv6lRD8RNDE5yvN+6SLDq/nRH+VdNHBimY=";
+      hash = "sha256-/AjxMT3AqmMsCh3BPMgpS2yMmpl7xqfOBdlFEV1WMPw=";
     };
 
     # Curl test assumes network access
