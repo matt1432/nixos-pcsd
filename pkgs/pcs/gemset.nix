@@ -30,26 +30,15 @@
     };
     version = "5.1.0";
   };
-  ethon = {
-    dependencies = ["ffi" "logger"];
+  curb = {
     groups = ["default"];
     platforms = [];
     source = {
       remotes = ["https://rubygems.org"];
-      sha256 = "1cp7dnp9bxa2jvajdqzjklhld63h77l70hk53n51w8p6s2v1fmw0";
+      sha256 = "0m798krimxb5dsg2q020ci9761a4sidmb8nm799gn1s2qd9zy6cv";
       type = "gem";
     };
-    version = "0.19.2";
-  };
-  ffi = {
-    groups = ["default"];
-    platforms = [];
-    source = {
-      remotes = ["https://rubygems.org"];
-      sha256 = "1kqasqvy8d7r09ri4n6bkdwbk63j7afd9ilsw34nzlgh0qp69ldw";
-      type = "gem";
-    };
-    version = "1.17.4";
+    version = "1.6.0";
   };
   json = {
     groups = ["default"];
@@ -144,17 +133,6 @@
     };
     version = "2.1.2";
   };
-  rack-test = {
-    dependencies = ["rack"];
-    groups = ["default"];
-    platforms = [];
-    source = {
-      remotes = ["https://rubygems.org"];
-      sha256 = "1s212a39z3v1ksgnhvwddsiq2n7dr4cqvzdnq4pmfb00rivx265i";
-      type = "gem";
-    };
-    version = "2.3.0";
-  };
   rackup = {
     dependencies = ["rack"];
     groups = ["default"];
@@ -175,16 +153,6 @@
       type = "gem";
     };
     version = "3.4.8";
-  };
-  ruby2_keywords = {
-    groups = ["default"];
-    platforms = [];
-    source = {
-      remotes = ["https://rubygems.org"];
-      sha256 = "1vz322p8n39hz3b4a9gkmz9y7a5jaz41zrm2ywf31dvkqm03glgz";
-      type = "gem";
-    };
-    version = "0.0.5";
   };
   sinatra = {
     dependencies = ["logger" "mustermann" "rack" "rack-protection" "rack-session" "tilt"];
